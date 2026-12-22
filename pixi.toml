@@ -5,7 +5,7 @@ version = "0.2.5"
 description = "A Mojo lz4 binding (block format and frame format, compress/decompress) via FFI to liblz4. Block format (LZ4_RAW) is a Parquet codec; frame format is the only codec Apache Iceberg allows in Puffin file footers."
 preview = ["pixi-build"]
 channels = [
-    "https://conda.modular.com/max",
+    "https://conda.modular.com/max-nightly", "https://conda.modular.com/max",
     "conda-forge",
 ]
 platforms = ["osx-arm64", "linux-64", "linux-aarch64"]
@@ -15,7 +15,7 @@ platforms = ["osx-arm64", "linux-64", "linux-aarch64"]
 # version that built it, so the pin is exact here and in [package] below, and
 # it moves across all magmalake tins together.
 [dependencies]
-mojo-compiler = "==1.3.0"
+mojo-compiler = "==1.4.0.dev2026122109"
 lz4-c = ">=1.9,<2"
 # The FFI shim is a pixi package (shim/); pixi builds it and installs
 # lib/liblz4mojo.{dylib,so} into the env — no manual build step.
@@ -23,7 +23,7 @@ lz4-shim = { path = "shim" }
 # Added by `pixi shelf add lint-mojo`: the linter comes from GitHub as a pixi
 # source dependency pinned at the revision mojoshelf published, and builds
 # the `mojolint` executable into every environment next to mojo-lsp-server.
-lint-mojo = { git = "https://github.com/magmalake/lint.mojo.git", rev = "bf35f14774d6e2c71bf74ecb6a7896dad708a24a" }
+lint-mojo = { git = "https://github.com/magmalake/lint.mojo.git", rev = "889f1a724bf4c36650b62632dba0beaa8e6ab171" }
 
 [tasks]
 # Round-trip gate: block + frame compress -> decompress -> original, plus
@@ -42,7 +42,7 @@ lint = { cmd = "mojolint --lsp -I src src test" }
 # path. The package is built with the same pinned release as this workspace;
 # a precompiled Mojo package loads only in the compiler version that built it.
 [feature.bench.dependencies]
-bench-mojo = { git = "https://github.com/magmalake/bench.mojo", rev = "8f8e7a2c4cfdb898e2ff6cb433dcd1b2abe733ee" }
+bench-mojo = { git = "https://github.com/magmalake/bench.mojo", rev = "fed92566d46e002d5fd197fe21f6a2d326638f56" }
 
 [feature.bench.tasks]
 bench = "mkdir -p build && mojo build -I src -I $CONDA_PREFIX/lib/mojo bench/bench_lz4.mojo -o build/bench-lz4 && ./build/bench-lz4"
@@ -71,11 +71,11 @@ name = "lz4"
 format = "precompiled"
 
 [package.host-dependencies]
-mojo-compiler = "==1.3.0"
+mojo-compiler = "==1.4.0.dev2026122109"
 
 [package.build-dependencies]
-mojo-compiler = "==1.3.0"
+mojo-compiler = "==1.4.0.dev2026122109"
 
 [package.run-dependencies]
-mojo-compiler = "==1.3.0"
+mojo-compiler = "==1.4.0.dev2026122109"
 lz4-shim = { path = "shim" }
