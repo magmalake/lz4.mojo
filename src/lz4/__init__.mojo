@@ -73,7 +73,7 @@ first use, so the handle is safe to reach from worker threads.
 """
 
 
-def _lib() raises -> ref[MutUntrackedOrigin] OwnedDLHandle:
+def _lib() raises -> ref[MutUnsafeUntrackedOrigin] OwnedDLHandle:
     """The cached handle, borrowed. Never destroy the referent.
 
     Raises:
