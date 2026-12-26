@@ -62,6 +62,48 @@ def bench_decompress_block(mut b: Benchmark) raises:
     keep(block)
 
 
+def _text(n: Int) -> List[UInt8]:
+    """Words drawn from a vocabulary of 4096: short matches and literals, where
+    `_pattern` is one long match."""
+    var state = UInt64(1)
+    var out = List[UInt8](capacity=n + 16)
+    while len(out) < n:
+        state = state * 6364136223846793005 + 1442695040888963407
+        var word = ((state >> 40) & 4095) * 0x9E3779B97F4A7C15
+        for _ in range(3 + Int(word >> 61)):
+            out.append(UInt8(97 + (word & 15)))
+            word >>= 4
+        out.append(32)
+    out.resize(n, 0)
+    return out^
+
+
+def bench_compress_block_text(mut b: Benchmark) raises:
+    var src = _text(SIZE)
+    b.throughput(Metric.bytes(), SIZE)
+
+    def call() raises {imm src}:
+        var block = compress_block(src)
+        keep(block)
+
+    b.iter(call)
+    keep(src)
+
+
+def bench_decompress_block_text(mut b: Benchmark) raises:
+    var src = _text(SIZE)
+    var block = compress_block(src)
+    b.throughput(Metric.bytes(), SIZE)
+
+    def call() raises {imm block}:
+        var back = decompress_block(block, SIZE)
+        keep(back)
+
+    b.iter(call)
+    keep(src)
+    keep(block)
+
+
 def bench_compress_frame(mut b: Benchmark) raises:
     var src = _pattern(SIZE)
     b.throughput(Metric.bytes(), SIZE)

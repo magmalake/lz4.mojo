@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Changed
+
+- The codec is pure Mojo: liblz4 and the C shim are gone. The API and formats
+  are the same; compressed bytes differ from liblz4's. (#40)
+- `decompress_block_into` may overwrite bytes of `dst` past the count it
+  returns.
+- A frame that needs a dictionary raises.
+
 ## 0.2.6 - 2026-12-25
 
 ## 0.2.5 - 2026-12-21
