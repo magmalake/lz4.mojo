@@ -56,17 +56,15 @@ jobs:
       - name: Unit tests
         run: pixi run --locked test
 
-      # On Mojo Forge the package is `lz4-mlake`. The manifest keeps
+      # On Mojo Forge the package is `lz4`. The manifest keeps
       # `lz4-mojo`, the name everything that depends on it by git uses.
-      # Not plain `lz4`: conda-forge packages need its own `lz4`, and an
-      # environment holds one package of a name.
       - name: Use the Mojo Forge package name
         run: |
           python3 - <<'PY'
           s = open("pixi.toml").read()
           old = '\n[package]\nname = "lz4-mojo"\n'
           assert s.count(old) == 1
-          open("pixi.toml", "w").write(s.replace(old, '\n[package]\nname = "lz4-mlake"\n'))
+          open("pixi.toml", "w").write(s.replace(old, '\n[package]\nname = "lz4"\n'))
           PY
 
       - name: Build and publish
