@@ -1,7 +1,7 @@
 [workspace]
 authors = ["Marius S <39998+winding-lines@users.noreply.github.com>"]
 name = "lz4.mojo"
-version = "0.2.6"
+version = "0.3.0"
 description = "LZ4 in pure Mojo: block format and frame format, compress and decompress. Block format (LZ4_RAW) is a Parquet codec; frame format is the only LZ4 Apache Iceberg allows in Puffin files."
 preview = ["pixi-build"]
 channels = [
@@ -56,7 +56,7 @@ bench = ["bench"]
 # import stays `from lz4 import …`.
 [package]
 name = "lz4-mojo"
-version = "0.2.6"
+version = "0.3.0"
 description = "LZ4 in pure Mojo: block format and frame format, compress and decompress. Block format (LZ4_RAW) is a Parquet codec; frame format is the only LZ4 Apache Iceberg allows in Puffin files."
 homepage = "https://magmalake.dev"
 repository = "https://github.com/magmalake/lz4.mojo"

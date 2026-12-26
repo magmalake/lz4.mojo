@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.3.0 - 2026-12-26
+
 ### Changed
 
 - The codec is pure Mojo: liblz4 and the C shim are gone. The API and formats
