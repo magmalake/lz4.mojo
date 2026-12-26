@@ -1,5 +1,5 @@
 name = "lz4-mojo"
-version = "0.2.6"
+version = "0.3.0"
 description = "LZ4 in pure Mojo: block and frame format, compress and decompress"
 tags = ["lz4", "compression", "parquet", "iceberg", "puffin"]
 # other tins this one depends on; omit if none
