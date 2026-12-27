@@ -1,6 +1,6 @@
 # lz4.mojo
 
-[![mojoshelf](https://mojoshelf.org/badge/lz4-mojo.svg)](https://mojoshelf.org/tins/lz4-mojo) [![mojo nightly](https://mojoshelf.org/badge/lz4-mojo/nightly.svg)](https://mojoshelf.org/tins/lz4-mojo) [![Used by](https://mojourney.dev/badge/magmalake/lz4.mojo/used-by.svg)](https://mojourney.dev/repos/magmalake/lz4.mojo#used-by) [![Mojo version](https://mojourney.dev/badge/magmalake/lz4.mojo/mojo.svg)](https://mojourney.dev/repos/magmalake/lz4.mojo)
+[![Mojo Forge](https://img.shields.io/badge/Mojo_Forge-lz4-0ea5e9)](https://prefix.dev/channels/mojo-forge/packages/lz4) [![Used by](https://mojourney.dev/badge/magmalake/lz4.mojo/used-by.svg)](https://mojourney.dev/repos/magmalake/lz4.mojo#used-by) [![Mojo version](https://mojourney.dev/badge/magmalake/lz4.mojo/mojo.svg)](https://mojourney.dev/repos/magmalake/lz4.mojo)
 
 LZ4 in pure Mojo: the block format and the frame format, compress and
 decompress. No C library, no foreign calls, nothing to link or load.
@@ -9,13 +9,18 @@ Part of [**magmalake**](https://magmalake.org) — data lake building blocks in 
 
 ## Install
 
+`lz4` is on [Mojo Forge](https://forge.mojolang.org), prebuilt for macOS (Apple silicon) and Linux (x86-64). It needs exactly Mojo 1.3.0:
+
 ```sh
-pixi shelf add lz4-mojo
+pixi init app -c conda-forge -c https://conda.modular.com/max -c https://forge.mojolang.org && cd app
+pixi add "mojo-compiler==1.3.0" "https://forge.mojolang.org::lz4"
 ```
 
-Working with a coding agent? `npx skills add mojoshelf/mojoshelf --skill mojoshelf-consume --yes` teaches it to find and install tins itself — it installs the `shelf` CLI too.
+Keep the `https://forge.mojolang.org::` part: conda-forge has a different package called `lz4`.
 
-That resolves the tin from [mojoshelf](https://mojoshelf.org) and adds it — along with the tins it depends on — as **pixi git source dependencies**. magmalake tins are not published to a conda channel, so `pixi add lz4-mojo` will not find them.
+[mojoshelf](https://mojoshelf.org) has `lz4-mojo` 0.2.6, which `pixi shelf add lz4-mojo`
+builds from source. Newer versions are only on Mojo Forge. Use one or the other in a project: they install
+the same files.
 
 ## Why lz4.mojo
 
