@@ -18,10 +18,6 @@ pixi add "mojo-compiler==1.3.0" "https://forge.mojolang.org::lz4"
 
 Keep the `https://forge.mojolang.org::` part: conda-forge has a different package called `lz4`.
 
-[mojoshelf](https://mojoshelf.org) has `lz4-mojo` 0.2.6, which `pixi shelf add lz4-mojo`
-builds from source. Newer versions are only on Mojo Forge. Use one or the other in a project: they install
-the same files.
-
 ## Why lz4.mojo
 
 LZ4 shows up twice in the data lake formats magmalake targets, as two
